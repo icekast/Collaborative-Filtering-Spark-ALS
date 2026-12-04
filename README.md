@@ -1,28 +1,18 @@
-# Рекомендательная система на ALS и Apache Spark
+# Collaborative Filtering with Spark ALS
 
-Проект реализует рекомендательную систему на основе коллаборативной фильтрации (ALS) с использованием Apache Spark. Обрабатывает 32 миллиона оценок фильмов MovieLens и генерирует персонализированные рекомендации для каждого пользователя.
+A movie recommendation project that uses the alternating least squares algorithm in Apache Spark. It builds personalized recommendations from MovieLens ratings. The repository includes PySpark notebooks, scripts for loading data into HDFS, a FastAPI service, and a web interface.
 
-## Технологии
+## Run locally
 
-- Apache Spark (PySpark)
-- ALS (Alternating Least Squares)
-- Hadoop HDFS
-- Docker
-- Jupyter Notebook
-- FastAPI
+1. Start the Docker services with `docker compose up -d`.
+2. Download MovieLens with `python3 scripts/download_movielens.py --variant 32m`.
+3. Load the data into HDFS with `bash scripts/load_to_hdfs.sh`.
+4. Open Jupyter at <http://localhost:8888> and run `notebooks/Recommender.ipynb`.
 
-## Запуск проекта
+## Reported results
 
-1. Клонировать репозиторий
-2. Запустить Docker-контейнеры: `docker compose up -d`
-3. Скачать данные: `python3 scripts/download_movielens.py --variant 32m`
-4. Загрузить в HDFS: `bash scripts/load_to_hdfs.sh`
-5. Открыть Jupyter: `http://localhost:8888`
-6. Запустить `notebooks/Recommender.ipynb`
+The project previously reported an RMSE of 0.787 on 31,725,920 ratings from 200,948 users across 23,350 movies. These figures are from the existing project notes.
 
-## Результаты
+## Rights
 
-- **RMSE:** 0.787
-- **Пользователей:** 200 948
-- **Фильмов:** 23 350
-- **Оценок:** 31 725 920
+See [COPYRIGHT.md](COPYRIGHT.md). MovieLens data is subject to its own terms.
